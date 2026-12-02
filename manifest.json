@@ -1,0 +1,24 @@
+{
+  "name": "IdleDEX Scout Manager",
+  "short_name": "Scout Manager",
+  "description": "Gerenciador de times, drops e IA para o IdleDEX.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1e2638",
+  "theme_color": "#d8213a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d8213a">
+<meta name="google" content="notranslate">
+
+<!-- PWA META TAGS -->
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scout Manager">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- FAVICON E ÍCONE (Apontando para a sua imagem) -->
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<title>IdleDEX Scout Manager | Acumulativo Diário</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: { colors: {
+  baiano: '#ef476f', 'baiano-dark': '#d92f58', ink: '#252c48',
+  honey: '#fff0c2', sunshine: '#ffd447', accentBlue: '#38a7dc',
+  leaf: '#168b68', line: '#f0dcae'
+}, fontFamily: { display: ['VT323', 'monospace'], pixel: ['Press Start 2P', 'monospace'] } } } };
+</script>
+
+<style type="text/tailwindcss">
+@layer base {
+  html { @apply scroll-smooth; }
+  body { @apply m-0 min-h-screen font-display text-[#17231d]; background: radial-gradient(circle at center, #1e2638 0%, #0a0e17 100%); }
+  p { @apply leading-6; }
+}
+@layer components {
+  .pokedex-device { @apply mx-auto my-5 max-w-[1400px] border-[8px] border-[#ffd35a] bg-[#d8213a] p-2 sm:my-8 sm:border-[12px] sm:p-3; box-shadow: 0 0 0 5px #d8213a, 0 0 0 9px #721326, 0 15px 30px rgba(0,0,0,0.6), 0 0 40px rgba(255, 211, 90, 0.15); }
+  .device-chrome { @apply flex h-12 items-center justify-between border-b-4 border-[#ffd35a] bg-[#e9344b] px-2 font-display text-lg font-bold tracking-wide text-[#fff0c2] sm:h-16 sm:px-5 sm:text-2xl; }
+  .device-indicators { @apply flex items-center gap-2; }
+  .device-led { @apply h-2.5 w-2.5 border-2 border-[#48101a]; }
+  .device-led-main { @apply h-8 w-8 border-4 border-[#f7efe0] bg-[#39c9e6] shadow-[0_0_0_3px_#85152a]; }
+  .device-led-red { @apply bg-[#ffb454]; }
+  .device-led-green { @apply bg-[#85d87c]; }
+  .site-header { @apply relative z-20 border-b-4 border-[#ffd35a] bg-[#d8213a] px-2 py-3 shadow-[inset_0_3px_0_#ff7580]; }
+  .site-container { @apply mx-auto w-full max-w-6xl px-2 sm:px-4; }
+  .site-nav { @apply flex min-h-[62px] flex-wrap items-center justify-between gap-3; }
+  .brand-mark { @apply flex items-center gap-3 no-underline; }
+  .brand-icon { @apply grid h-12 w-12 place-items-center border-4 border-[#64101f] bg-[#f1e7bf] text-2xl text-[#d8213a] shadow-[4px_4px_0_#791427]; }
+  .brand-name { @apply block font-display text-3xl font-bold leading-7 tracking-tight text-[#fff0c2] sm:text-4xl; }
+  .brand-caption { @apply mt-1 block font-pixel text-[8px] tracking-[.15em] text-[#fff0c2] sm:text-[9px]; }
+  .nav-link { @apply border-2 border-[#8a1528] bg-[#bd1c33] px-2.5 py-2 font-display text-xl font-bold leading-5 text-[#fff0c2] no-underline shadow-[2px_2px_0_#731123] transition hover:bg-[#98182c] sm:px-3 sm:py-2.5 sm:text-2xl; }
+  main { @apply overflow-hidden border-x-4 border-b-4 border-[#50101b] bg-[#dce8c6] shadow-[inset_0_0_0_4px_#aab995]; }
+  .hero { @apply relative isolate overflow-hidden border-b-4 border-[#ffd35a] bg-[#233a32] px-5 py-8 text-center; }
+  .hero::before { content:""; @apply absolute inset-0 -z-10 bg-[#0b1715]/70; }
+  .tag { @apply inline-flex border-2 border-[#f5d26f] bg-[#243c32] px-3 py-2 font-display text-xl font-bold leading-5 tracking-wider text-[#ffdf77] shadow-[3px_3px_0_#101a18]; }
+  .hero-title { @apply mx-auto my-4 max-w-4xl bg-transparent px-2 py-2 font-pixel text-lg leading-[1.9] text-[#f3edcf] sm:text-2xl; }
+  .hero-title span { @apply !text-[#ff6471]; }
+  .section-space { @apply border-b-2 border-[#bd5967] px-4 py-8 sm:px-8 sm:py-12; }
+  .section-title h2 { @apply my-2 font-pixel text-[12px] leading-[1.9] text-[#293a31] sm:text-sm; }
+  .card { @apply border-4 border-[#304438] bg-[#edf2d8] p-4 shadow-[4px_4px_0_#83917b]; }
+  .device-bottom { @apply flex items-center justify-between border-t-4 border-[#ffd35a] bg-[#d8213a] px-2 py-2 font-display text-lg font-bold text-[#fff0c2] sm:px-5; }
+}
+</style>
+
+<style>
+/* ESTILOS ESPECÍFICOS */
+.tab-btn { font-family: 'Press Start 2P', monospace; font-size: 10px; padding: 8px 12px; border: 2px solid #304438; background: #dce8c6; color: #304438; cursor: pointer; transition: 0.2s; }
+.tab-btn.active { background: #168b68; color: #fff; border-color: #0e5e46; }
+
+.team-container { border: 4px solid #304438; background: #edf2d8; padding: 12px; box-shadow: 4px 4px 0 #83917b; margin-bottom: 12px; }
+.team-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #83917b; padding-bottom: 6px; margin-bottom: 8px; }
+.team-title { font-family: 'Press Start 2P', monospace; font-size: 11px; color: #293a31; }
+.team-score { font-family: 'VT323', monospace; font-size: 22px; font-weight: bold; color: #168b68; }
+
+/* TIMER POR TIME */
+.team-timer-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #293a31; border: 2px solid #101a18; padding: 5px 10px; margin-bottom: 8px; box-shadow: 2px 2px 0 #111; flex-wrap: wrap; }
+.timer-label { font-family: 'Press Start 2P', monospace; font-size: 8px; color: #ffd447; }
+.timer-display { font-family: 'VT323', monospace; font-size: 24px; font-weight: bold; color: #85d87c; letter-spacing: 1px; }
+.timer-display.finished { color: #ffb454; animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.pokemon-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
+.pokemon-card { border: 2px solid #687b61; background: #f7f8e9; padding: 4px; text-align: center; position: relative; display: flex; flex-direction: column; align-items: center; }
+.pokemon-card img { width: 48px; height: 48px; display: block; image-rendering: pixelated; margin-bottom: 2px; }
+.pokemon-card input { width: 100%; border: 1px solid #ccc; background: #fff; font-family: 'VT323', monospace; font-size: 14px; text-align: center; padding: 2px; margin-bottom: 2px; }
+.pokemon-card .lvl-input { width: 60%; margin: 0 auto 2px; font-size: 12px; }
+
+.drop-log { background: #f7f8e9; border: 2px solid #687b61; padding: 6px; margin-top: 8px; min-height: 40px; font-family: 'VT323', monospace; font-size: 16px; }
+.drop-item { display: inline-block; background: #fff; border: 1px solid #ccc; padding: 2px 6px; margin: 2px; border-radius: 4px; font-size: 14px; }
+.drop-item .rarity { font-size: 10px; padding: 1px 3px; border-radius: 2px; margin-left: 4px; }
+.rarity-normal { background: #e0e0e0; color: #333; }
+.rarity-incomum { background: #c8e6c9; color: #1b5e20; }
+.rarity-raro { background: #bbdefb; color: #0d47a1; }
+.rarity-super { background: #e1bee7; color: #4a148c; }
+.rarity-ultra { background: #ffe0b2; color: #e65100; }
+
+/* LOOT PREVIEW */
+.loot-preview { margin-top: 10px; padding: 8px; background: #1a202c; border: 2px solid #4a5568; border-radius: 4px; font-family: 'VT323', monospace; }
+.loot-title { font-size: 12px; color: #a0aec0; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+.loot-bar { display: flex; height: 8px; border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
+.loot-bar div { height: 100%; }
+.loot-labels { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: #cbd5e0; }
+.loot-labels span { display: flex; align-items: center; gap: 2px; }
+.loot-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+
+.account-selector { background: #2b3a31; border: 2px solid #101a18; padding: 4px; margin-bottom: 8px; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.account-selector input { background: #fff0c2; border: 2px solid #83917b; font-family: 'VT323', monospace; font-size: 18px; padding: 2px 8px; width: 150px; }
+
+.btn-scout { border: 3px solid #671324; background: #d8213a; color: #fff; font-family: 'VT323', monospace; font-size: 18px; font-weight: bold; padding: 6px 12px; cursor: pointer; box-shadow: 2px 2px 0 #81152a; transition: all 0.1s; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.btn-scout:active { transform: translate(1px,1px); box-shadow: none; }
+.btn-scout.alt { background: #d3dfb9; color: #24392d; border-color: #394d3d; box-shadow: 2px 2px 0 #83917b; }
+.btn-scout.green { background: #168b68; border-color: #0e5e46; box-shadow: 2px 2px 0 #0e5e46; }
+.btn-scout.red { background: #d8213a; border-color: #671324; box-shadow: 2px 2px 0 #671324; }
+.btn-scout.small { font-size: 14px; padding: 3px 8px; }
+.btn-scout.yellow { background: #ffd447; border-color: #b58a00; color: #293a31; box-shadow: 2px 2px 0 #b58a00; }
+
+.modal-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background-color: rgba(10, 14, 23, 0.85); backdrop-filter: blur(4px); }
+.modal-box { background-color: #dce8c6; border: 4px solid #304438; padding: 20px; width: 100%; max-width: 500px; box-shadow: 8px 8px 0 #111; max-height: 90vh; overflow-y: auto; }
+.modal-input { width: 100%; border: 3px solid #687b61; background-color: #f7f8e9; padding: 8px; font-family: 'VT323', monospace; font-size: 20px; color: #1c2c23; outline: none; margin-bottom: 12px; }
+.modal-input:focus { border-color: #d8213a; }
+
+.ai-upload-area { border: 3px dashed #687b61; background: #f7f8e9; padding: 16px; text-align: center; cursor: pointer; transition: all 0.2s; margin-bottom: 12px; }
+.ai-upload-area:hover { border-color: #d8213a; background: #fff0c2; }
+
+.hidden { display: none !important; }
+.flex { display: flex !important; }
+
+.daily-cost-banner { background: #293a31; color: #ffd447; border: 2px solid #101a18; padding: 8px 12px; font-family: 'VT323', monospace; font-size: 20px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; box-shadow: 3px 3px 0 #111; flex-wrap: wrap; gap: 8px; }
+
+.weekly-card { background: #f7f8e9; border: 2px solid #687b61; padding: 12px; text-align: center; }
+.weekly-card .label { font-family: 'Press Start 2P', monospace; font-size: 8px; color: #536251; margin-bottom: 6px; text-transform: uppercase; }
+.weekly-card .value { font-family: 'VT323', monospace; font-size: 32px; font-weight: bold; }
+
+.tutorial-section { margin-bottom: 20px; }
+.tutorial-section h4 { font-family: 'Press Start 2P', monospace; font-size: 10px; color: #168b68; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 2px dashed #83917b; }
+.tutorial-section ol, .tutorial-section ul { margin-left: 20px; font-size: 16px; color: #1c2c23; line-height: 1.6; }
+.tutorial-section li { margin-bottom: 4px; }
+.tutorial-section p { font-size: 16px; color: #1c2c23; margin-bottom: 6px; }
+.tutorial-section code { background: #293a31; color: #85d87c; padding: 1px 6px; border-radius: 2px; font-family: 'VT323', monospace; font-size: 15px; }
+.tutorial-section a { color: #38a7dc; text-decoration: underline; font-weight: bold; }
+
+.help-btn { background: #ffd447 !important; border-color: #b58a00 !important; color: #293a31 !important; box-shadow: 2px 2px 0 #b58a00 !important; }
+.hero-banner-area { margin-top: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 10; }
+</style>
+</head>
+
+<body>
+
+<div class="pokedex-device">
+  <div class="device-chrome">
+    <div class="device-indicators"><span class="device-led device-led-main"></span><span class="device-led device-led-red"></span><span class="device-led device-led-green"></span></div>
+    <span>IDLEDEX SCOUT MANAGER</span>
+    <span id="clockTop" class="text-[#85d87c]">--:--</span>
+  </div>
+
+  <header class="site-header">
+    <nav class="site-container site-nav">
+      <a class="brand-mark" href="#">
+        <span class="brand-icon">🔭</span>
+        <span><span class="brand-name">Scout Manager</span><span class="brand-caption">6 TIMES · DIÁRIO · SEMANAL · IA</span></span>
+      </a>
+      <div class="nav-menu flex items-center gap-2 flex-wrap">
+        <button class="btn-scout help-btn" onclick="abrirModalTutorial()">📖 Como Usar</button>
+        <button class="btn-scout blue" onclick="abrirModalConfig()">⚙️ API Key</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="site-container mt-4 mb-2 flex gap-2 flex-wrap">
+    <button class="tab-btn active" onclick="mudarAba('times')" id="btn-tab-times">📦 Times</button>
+    <button class="tab-btn" onclick="mudarAba('nicks')" id="btn-tab-nicks">👤 Nicks / Contas</button>
+    <button class="tab-btn" onclick="mudarAba('semanal')" id="btn-tab-semanal">📅 Semanal</button>
+  </div>
+
+  <main>
+    <div id="aba-times">
+      <div class="account-selector site-container mt-2">
+        <span class="font-pixel text-[10px] text-[#85d87c]">CONTA ATIVA:</span>
+        <input type="text" id="accountName" class="account-input" placeholder="Nome da Conta" onchange="salvarConta()">
+        <button class="btn-scout alt" onclick="fecharDia()">📥 Fechar Dia</button>
+      </div>
+
+      <div class="hero" id="heroSection">
+        <span class="tag">REGISTRO DIÁRIO · IA INTEGRADA</span>
+        <h1 class="hero-title">Painel de <span>Times</span> e Drops com <span>IA</span></h1>
+        <div class="hero-banner-area">
+          <input type="file" id="heroBannerInput" accept="image/*" class="hidden" onchange="uploadHeroBanner(this)">
+          <div class="flex gap-2 justify-center mt-4">
+            <button class="btn-scout yellow small" onclick="document.getElementById('heroBannerInput').click()">🖼️ Alterar Foto de Fundo</button>
+            <button id="btnRemoverBanner" class="btn-scout red small hidden" onclick="removerBanner()">🗑️ Remover Foto</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section-space">
+        <div class="site-container">
+          <div id="dailyCostBanner" class="daily-cost-banner">
+            <span>💰 CUSTO DO DIA (30k × viagens):</span>
+            <span id="dailyCostValue">0 k</span>
+          </div>
+          <div id="teamsPanel" class="space-y-3"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="aba-nicks" class="hidden">
+      <div class="hero">
+        <span class="tag">GERENCIAR CONTAS</span>
+        <h1 class="hero-title">Gerenciador de <span>Nicks</span></h1>
+      </div>
+      <section class="section-space">
+        <div class="site-container">
+          <div class="card max-w-lg mx-auto">
+            <h3 class="font-pixel text-[10px] mb-4 text-[#293a31]">ADICIONAR NOVO NICK</h3>
+            <div class="flex gap-2 mb-6">
+              <input type="text" id="novoNick" class="modal-input !mb-0" placeholder="Digite o nome do jogador...">
+              <button class="btn-scout green whitespace-nowrap" onclick="adicionarNick()">Adicionar</button>
+            </div>
+            <h3 class="font-pixel text-[10px] mb-4 text-[#293a31]">NICKS SALVOS</h3>
+            <ul id="listaNicks" class="space-y-2"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="aba-semanal" class="hidden">
+      <div class="hero">
+        <span class="tag">ACUMULADO SEMANAL</span>
+        <h1 class="hero-title">Resumo da <span>Semana</span></h1>
+      </div>
+      <section class="section-space">
+        <div class="site-container">
+          <div class="card max-w-4xl mx-auto">
+            <h3 class="font-pixel text-[12px] mb-4 text-[#293a31]">ESTATÍSTICAS DA SEMANA</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+              <div class="weekly-card"><div class="label">Custo Total Semanal</div><div class="value text-[#d8213a]" id="weeklyCost">0 k</div></div>
+              <div class="weekly-card"><div class="label">Tokens Acumulados</div><div class="value text-[#168b68]" id="weeklyTokens">0</div></div>
+              <div class="weekly-card"><div class="label">Dias Fechados</div><div class="value text-[#293a31]" id="weeklyDays">0</div></div>
+            </div>
+            <h3 class="font-pixel text-[12px] mb-4 text-[#293a31]">ITENS ACUMULADOS NA SEMANA</h3>
+            <div class="drop-log" id="weeklyDrops" style="min-height: 100px;"></div>
+            <button class="btn-scout red w-full mt-4" onclick="limparSemana()">🗑️ Limpar Dados da Semana</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="device-bottom">
+    <span>SCOUT MANAGER SYSTEM</span>
+    <span>V.08 · PWA</span>
+  </div>
+</div>
+
+<!-- TUTORIAL -->
+<div class="modal-overlay hidden" id="modalTutorial">
+  <div class="modal-box" style="max-width: 700px;">
+    <h2 class="font-pixel text-[12px] text-center mb-4 text-[#293a31]">📖 COMO USAR</h2>
+    <div class="tutorial-section">
+      <h4>🤖 1. COMO PEGAR A API KEY DO GEMINI</h4>
+      <ol>
+        <li>Acesse <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a></li>
+        <li>Faça login com Google</li>
+        <li>Clique em <code>Create API Key</code></li>
+        <li>Copie a chave</li>
+        <li>Aqui no app, clique em <code>⚙️ API Key</code></li>
+        <li>Cole a chave, escolha o modelo e clique em <code>Salvar</code></li>
+      </ol>
+    </div>
+    <div class="tutorial-section">
+      <h4>📸 2. REGISTRAR DROPS COM IA</h4>
+      <ol>
+        <li>Tire um print da tela de recompensas</li>
+        <li>Clique em <code>📸 Registrar com IA</code> no time correspondente</li>
+        <li>Selecione a imagem</li>
+        <li>Aguarde a análise e os itens são somados automaticamente</li>
+      </ol>
+    </div>
+    <div class="tutorial-section">
+      <h4>🖼️ 3. FOTO DE FUNDO</h4>
+      <ol>
+        <li>Clique em <code>🖼️ Alterar Foto de Fundo</code></li>
+        <li>Escolha uma imagem</li>
+        <li>Para remover: <code>🗑️ Remover Foto</code></li>
+      </ol>
+    </div>
+    <div class="tutorial-section">
+      <h4>⏱️ 4. TIMER DE 3H</h4>
+      <ul>
+        <li>Clique em <code>▶ Iniciar</code> para começar</li>
+        <li>Ao acabar aparece <code>PRONTO!</code></li>
+        <li><code>↻ Reiniciar</code> para nova viagem</li>
+      </ul>
+    </div>
+    <div class="tutorial-section">
+      <h4>💰 5. CUSTO (30k por viagem)</h4>
+      <ul>
+        <li>Cada viagem = 30.000 moedas</li>
+        <li>Ajuste em "Viagens" por time</li>
+        <li>Custo total do dia aparece no banner</li>
+      </ul>
+    </div>
+    <div class="tutorial-section">
+      <h4>📥 6. FECHAR DIA</h4>
+      <ol>
+        <li>Clique em <code>📥 Fechar Dia</code></li>
+        <li>Itens, tokens e custo vão para a aba Semanal</li>
+        <li>O dia é zerado</li>
+      </ol>
+    </div>
+    <div class="tutorial-section">
+      <h4>📅 7. SEMANAL</h4>
+      <p>Mostra acumulado de todos os dias fechados.</p>
+    </div>
+    <div class="tutorial-section">
+      <h4>👤 8. MÚLTIPLAS CONTAS</h4>
+      <p>Cada nick tem dados 100% separados (times, semana e foto).</p>
+    </div>
+    <div class="tutorial-section">
+      <h4>📱 9. INSTALAR COMO APP (PWA)</h4>
+      <p>Este app é um PWA! No celular, use <strong>"Adicionar à Tela Inicial"</strong>. No PC (Chrome/Edge), procure o ícone de instalação na barra de endereços. Ele abre como app nativo e funciona offline.</p>
+    </div>
+    <button class="btn-scout green w-full mt-2" onclick="fecharModal('modalTutorial')">Entendi! ✅</button>
+  </div>
+</div>
+
+<!-- MODAL IA -->
+<div class="modal-overlay hidden" id="modalRegistroIA">
+  <div class="modal-box">
+    <h2 class="font-pixel text-[10px] text-[#293a31] text-center mb-4">REGISTRAR DROPS COM IA</h2>
+    <div class="ai-upload-area" onclick="document.getElementById('aiImageInput').click()">
+        <div class="text-3xl mb-1">📸</div>
+        <div class="font-bold text-[#293a31]">Selecionar Imagem</div>
+    </div>
+    <input type="file" id="aiImageInput" accept="image/*" class="hidden" onchange="processarImagemIA(this)">
+    <div id="aiLoading" class="text-center font-bold text-[#d8213a] mb-2 hidden">🤖 IA analisando...</div>
+    <div id="aiResult" class="text-center text-sm font-bold mb-2"></div>
+    <button class="btn-scout alt w-full mt-2" onclick="fecharModal('modalRegistroIA')">Fechar</button>
+  </div>
+</div>
+
+<!-- MODAL CONFIG -->
+<div class="modal-overlay hidden" id="modalConfig">
+  <div class="modal-box">
+    <h2 class="font-pixel text-[10px] text-center mb-4">CONFIGURAÇÕES</h2>
+    <label class="text-lg font-bold text-[#26392f]">Gemini API Key:</label>
+    <input type="password" id="cfgGeminiKey" class="modal-input" placeholder="Cole sua API Key">
+    <p class="text-xs text-[#536251] mb-4">Obtenha em <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-[#38a7dc] underline">aistudio.google.com/app/apikey</a></p>
+    <label class="text-lg font-bold text-[#26392f]">Modelo Gemini:</label>
+    <select id="cfgGeminiModel" class="modal-input">
+        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite ⭐</option>
+        <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
+        <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</option>
+    </select>
+    <button class="btn-scout green w-full mb-1" onclick="salvarConfig()">Salvar</button>
+    <button class="btn-scout alt w-full" onclick="fecharModal('modalConfig')">Fechar</button>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// PWA - Registro do Service Worker
+// ==========================================
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+            .then(reg => console.log('✅ Service Worker registrado:', reg))
+            .catch(err => console.log('❌ Erro SW:', err));
+    });
+}
+
+// ==========================================
+// ESTADO GLOBAL
+// ==========================================
+const TRIP_COST = 30000;
+const TIMER_DURATION = 3 * 60 * 60 * 1000;
+
+let accounts = {};
+let nicks = [];
+let currentAccount = "Minha Conta";
+let teams = [];
+let weekly = { drops: {}, tokens: 0, cost: 0, days: 0 };
+let geminiApiKey = "";
+let geminiModel = "gemini-3.5-flash-lite";
+const pokeCache = {};
+
+// ==========================================
+// UTILITÁRIOS
+// ==========================================
+function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+}
+function escapeJs(s) {
+    return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+function normalizeKey(s) {
+    return String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function parseQty(v) {
+    const n = String(v ?? '1').replace(/[^\d]/g, '');
+    return n ? parseInt(n, 10) : 1;
+}
+function formatTimer(ms) {
+    if (ms < 0) ms = 0;
+    const totalSec = Math.floor(ms / 1000);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+// ==========================================
+// ABAS
+// ==========================================
+function mudarAba(aba) {
+    document.getElementById('aba-times').classList.add('hidden');
+    document.getElementById('aba-nicks').classList.add('hidden');
+    document.getElementById('aba-semanal').classList.add('hidden');
+    document.getElementById('btn-tab-times').classList.remove('active');
+    document.getElementById('btn-tab-nicks').classList.remove('active');
+    document.getElementById('btn-tab-semanal').classList.remove('active');
+    document.getElementById('aba-' + aba).classList.remove('hidden');
+    document.getElementById('btn-tab-' + aba).classList.add('active');
+    if (aba === 'semanal') renderSemanal();
+}
+
+// ==========================================
+// TIMES PADRÃO
+// ==========================================
+function defaultPokemons() {
+    return [
+        { name: "Nihilego", level: "65", rarity: "Lendário" },
+        { name: "Nihilego", level: "65", rarity: "Lendário" },
+        { name: "Nihilego", level: "65", rarity: "Lendário" },
+        { name: "Nihilego", level: "65", rarity: "Lendário" },
+        { name: "Nihilego", level: "65", rarity: "Lendário" }
+    ];
+}
+function createDefaultTeams() {
+    return Array.from({ length: 6 }, (_, i) => ({
+        id: i + 1, name: `Time ${i + 1}`, pokemons: defaultPokemons(),
+        drops: {}, totalTokens: 0, trips: 0, timerEnd: null, lastUpdate: null
+    }));
+}
+function ensureAccount(name) {
+    if (!accounts[name]) {
+        accounts[name] = { teams: createDefaultTeams(), weekly: { drops: {}, tokens: 0, cost: 0, days: 0 }, bannerImage: null };
+    } else {
+        if (!Array.isArray(accounts[name].teams)) accounts[name].teams = createDefaultTeams();
+        if (!accounts[name].weekly) accounts[name].weekly = { drops: {}, tokens: 0, cost: 0, days: 0 };
+        if (accounts[name].bannerImage === undefined) accounts[name].bannerImage = null;
+        accounts[name].teams.forEach(t => {
+            if (t.trips === undefined) t.trips = 0;
+            if (t.timerEnd === undefined) t.timerEnd = null;
+        });
+    }
+    return accounts[name];
+}
+function carregarDadosDaConta() {
+    ensureAccount(currentAccount);
+    teams = accounts[currentAccount].teams;
+    weekly = accounts[currentAccount].weekly;
+    atualizarBanner();
+}
+
+// ==========================================
+// BANNER
+// ==========================================
+function uploadHeroBanner(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+            const canvas = document.createElement('canvas');
+            let width = img.width, height = img.height;
+            const MAX_SIZE = 1200;
+            if (width > MAX_SIZE || height > MAX_SIZE) {
+                if (width > height) { height = Math.round((height * MAX_SIZE) / width); width = MAX_SIZE; }
+                else { width = Math.round((width * MAX_SIZE) / height); height = MAX_SIZE; }
+            }
+            canvas.width = width; canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            const base64 = canvas.toDataURL('image/jpeg', 0.8);
+            ensureAccount(currentAccount);
+            accounts[currentAccount].bannerImage = base64;
+            saveData();
+            atualizarBanner();
+            input.value = '';
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+function removerBanner() {
+    if (!confirm("Remover a foto da conta atual?")) return;
+    ensureAccount(currentAccount);
+    accounts[currentAccount].bannerImage = null;
+    saveData();
+    atualizarBanner();
+}
+function atualizarBanner() {
+    const heroEl = document.getElementById('heroSection');
+    const btnRemove = document.getElementById('btnRemoverBanner');
+    if (!heroEl || !btnRemove) return;
+    ensureAccount(currentAccount);
+    const imgData = accounts[currentAccount].bannerImage;
+    if (imgData) {
+        heroEl.style.backgroundImage = `url(${imgData})`;
+        heroEl.style.backgroundSize = 'cover';
+        heroEl.style.backgroundPosition = 'center';
+        heroEl.style.backgroundRepeat = 'no-repeat';
+        btnRemove.classList.remove('hidden');
+    } else {
+        heroEl.style.backgroundImage = '';
+        btnRemove.classList.add('hidden');
+    }
+}
+
+// ==========================================
+// PERSISTÊNCIA
+// ==========================================
+function saveData() {
+    if (accounts[currentAccount]) {
+        accounts[currentAccount].teams = teams;
+        accounts[currentAccount].weekly = weekly;
+    }
+    const data = { accounts, nicks, currentAccount, geminiApiKey, geminiModel };
+    localStorage.setItem('idledexScoutAcumulativo', JSON.stringify(data));
+}
+function loadData() {
+    const saved = localStorage.getItem('idledexScoutAcumulativo');
+    if (saved) {
+        const data = JSON.parse(saved);
+        nicks = Array.isArray(data.nicks) ? data.nicks.filter(Boolean) : ["Minha Conta"];
+        currentAccount = data.currentAccount || nicks[0] || "Minha Conta";
+        geminiApiKey = data.geminiApiKey || "";
+        geminiModel = data.geminiModel || "gemini-3.5-flash-lite";
+        if (data.accounts && typeof data.accounts === 'object') {
+            accounts = data.accounts;
+        } else {
+            accounts = {};
+            if (Array.isArray(data.teams)) {
+                accounts[currentAccount] = { teams: data.teams, weekly: { drops: {}, tokens: 0, cost: 0, days: 0 }, bannerImage: null };
+            }
+        }
+    } else {
+        nicks = ["Minha Conta"];
+        currentAccount = "Minha Conta";
+        accounts = {};
+    }
+    nicks = [...new Set(nicks.filter(Boolean))];
+    if (nicks.length === 0) nicks = ["Minha Conta"];
+    if (!nicks.includes(currentAccount)) nicks.push(currentAccount);
+    ensureAccount(currentAccount);
+    carregarDadosDaConta();
+    document.getElementById('accountName').value = currentAccount;
+    if (document.getElementById('cfgGeminiKey')) document.getElementById('cfgGeminiKey').value = geminiApiKey;
+    if (document.getElementById('cfgGeminiModel')) document.getElementById('cfgGeminiModel').value = geminiModel;
+    renderNicks();
+    renderAll();
+}
+
+// ==========================================
+// NICKS
+// ==========================================
+function renderNicks() {
+    const list = document.getElementById('listaNicks');
+    list.innerHTML = '';
+    nicks.forEach((nick, index) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between bg-[#f7f8e9] border-2 border-[#687b61] p-2';
+        li.innerHTML = `
+            <span class="font-bold text-[#293a31]">${escapeHtml(nick)} ${nick === currentAccount ? '⭐ (Ativo)' : ''}</span>
+            <div class="flex gap-1">
+                ${nick !== currentAccount ? `<button class="btn-scout alt !text-sm !py-1" onclick="selecionarNick('${escapeJs(nick)}')">Usar</button>` : ''}
+                <button class="btn-scout !text-sm !py-1" onclick="removerNick(${index})">X</button>
+            </div>`;
+        list.appendChild(li);
+    });
+}
+function adicionarNick() {
+    const input = document.getElementById('novoNick');
+    const val = input.value.trim();
+    if (!val) return;
+    if (nicks.includes(val) || accounts[val]) { alert("Esse nick já está na lista!"); return; }
+    saveData();
+    nicks.push(val);
+    ensureAccount(val);
+    currentAccount = val;
+    document.getElementById('accountName').value = currentAccount;
+    carregarDadosDaConta();
+    input.value = '';
+    saveData();
+    renderNicks();
+    renderAll();
+    mudarAba('times');
+}
+function removerNick(index) {
+    const nick = nicks[index];
+    if (nick === currentAccount) { alert("Não é possível remover o nick ativo."); return; }
+    if (confirm(`Remover "${nick}" e todos os dados?`)) {
+        nicks.splice(index, 1);
+        delete accounts[nick];
+        saveData();
+        renderNicks();
+        renderAll();
+    }
+}
+function selecionarNick(nick) {
+    if (!nicks.includes(nick) && !accounts[nick]) return;
+    saveData();
+    currentAccount = nick;
+    document.getElementById('accountName').value = currentAccount;
+    ensureAccount(currentAccount);
+    carregarDadosDaConta();
+    saveData();
+    renderNicks();
+    renderAll();
+    mudarAba('times');
+}
+function salvarConta() {
+    const input = document.getElementById('accountName');
+    const val = (input.value || '').trim() || "Minha Conta";
+    if (val === currentAccount) { saveData(); renderNicks(); return; }
+    if (nicks.includes(val) || accounts[val]) { selecionarNick(val); return; }
+    saveData();
+    const oldName = currentAccount;
+    ensureAccount(oldName);
+    accounts[val] = accounts[oldName] || { teams, weekly, bannerImage: null };
+    delete accounts[oldName];
+    nicks = nicks.map(n => n === oldName ? val : n);
+    nicks = [...new Set(nicks.filter(Boolean))];
+    currentAccount = val;
+    input.value = currentAccount;
+    carregarDadosDaConta();
+    saveData();
+    renderNicks();
+    renderAll();
+}
+
+// ==========================================
+// SCORE
+// ==========================================
+const RARITY_SCORES = { "Comum": 10, "Robusto": 20, "Formidável": 35, "Pseudo-lendário": 55, "Lendário": 80 };
+function cleanLevel(lvl) {
+    if (lvl === undefined || lvl === null) return 0;
+    const num = String(lvl).replace(/\D/g, '');
+    return num ? parseInt(num, 10) : 0;
+}
+function calculateScore(team) {
+    let score = 0;
+    let activeCombos = [];
+    const pokes = team.pokemons.filter(p => p.name && p.name !== "Pokémon");
+    if (pokes.length === 0) return { score: 0, combos: [] };
+    pokes.forEach(p => { score += RARITY_SCORES[p.rarity] || 0; });
+    const isFullTeam = pokes.length === 5;
+    const allLegendary = pokes.every(p => p.rarity === "Lendário" || p.isLegendary);
+    const allShiny = pokes.every(p => p.isShiny);
+    const speciesSet = new Set(pokes.map(p => p.name.toLowerCase().trim()));
+    const sameSpecies = speciesSet.size === 1 && pokes.length >= 3;
+    const levels = pokes.map(p => cleanLevel(p.level));
+    const sameLevel = levels.every(l => l === levels[0]) && pokes.length >= 3;
+    if (isFullTeam) { score += 25; activeCombos.push({ name: "Time Completo", score: 25 }); }
+    if (allLegendary && pokes.length >= 3) { score += 150; activeCombos.push({ name: "Todos Lendários", score: 150 }); }
+    if (allShiny && pokes.length >= 3) { score += 100; activeCombos.push({ name: "Todos Shiny", score: 100 }); }
+    if (sameSpecies && sameLevel) { score += 125; activeCombos.push({ name: "Esquadrão Perfeito", score: 125 }); }
+    else {
+        if (sameSpecies) { score += 75; activeCombos.push({ name: "Mesma Espécie", score: 75 }); }
+        if (sameLevel) { score += 50; activeCombos.push({ name: "Mesmo Nível", score: 50 }); }
+    }
+    const rarities = new Set(pokes.map(p => p.rarity));
+    if (rarities.size === 1 && pokes.length >= 3 && !allLegendary) { score += 30; activeCombos.push({ name: "Raridade Única", score: 30 }); }
+    const allHighLevel = levels.every(l => l >= 100) && pokes.length >= 3;
+    if (allHighLevel) { score += 100; activeCombos.push({ name: "Time de Elite", score: 100 }); }
+    const allLowLevel = levels.every(l => l <= 10) && pokes.length >= 3;
+    if (allLowLevel) { score += 20; activeCombos.push({ name: "Time Novato", score: 20 }); }
+    return { score, combos: activeCombos };
+}
+function getLootRates(score) {
+    if (score >= 600) return { normal: 4.9, incomum: 20, rara: 35, super: 28, ultra: 13 };
+    if (score >= 400) return { normal: 15, incomum: 35, rara: 30, super: 15, ultra: 5 };
+    if (score >= 200) return { normal: 35, incomum: 40, rara: 18, super: 6, ultra: 1 };
+    return { normal: 60, incomum: 28, rara: 9, super: 2.5, ultra: 0.5 };
+}
+
+// ==========================================
+// POKÉAPI
+// ==========================================
+async function fetchPokemonData(name) {
+    if (!name || name === "Pokémon") return null;
+    const cleanName = name.toLowerCase().trim().replace(/\s+/g, '-');
+    if (pokeCache[cleanName]) return pokeCache[cleanName];
+    try {
+        const res = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${cleanName}`);
+        if (!res.ok) throw new Error("Not found");
+        const data = await res.json();
+        let rarity = null;
+        if (data.is_legendary || data.is_mythical) rarity = "Lendário";
+        const sprite = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${data.id}.png`;
+        const result = { id: data.id, sprite, isLegendary: data.is_legendary || data.is_mythical, rarity };
+        pokeCache[cleanName] = result;
+        return result;
+    } catch (e) { return null; }
+}
+
+// ==========================================
+// ITENS CANÔNICOS
+// ==========================================
+const ITEM_CANON = {
+    'scout token': 'Scout Token',
+    'poke ball': 'Poke Ball', 'pokeball': 'Poke Ball', 'pokebola': 'Poke Ball',
+    'great ball': 'Great Ball', 'greatball': 'Great Ball',
+    'ultra ball': 'Ultra Ball', 'ultraball': 'Ultra Ball',
+    'master ball': 'Master Ball', 'masterball': 'Master Ball',
+    'gold ball': 'Gold Ball', 'goldball': 'Gold Ball',
+    'potion': 'Potion', 'super potion': 'Super Potion', 'superpotion': 'Super Potion',
+    'hyper potion': 'Hyper Potion', 'hyperpotion': 'Hyper Potion',
+    'revive': 'Revive', 'ether': 'Ether', 'rare candy': 'Rare Candy', 'rare candy box': 'Rare Candy',
+    'insignia de scout': 'Insígnia de Scout', 'insignia scout': 'Insígnia de Scout',
+    'mapa do explorador': 'Mapa do Explorador', 'explorer map': 'Mapa do Explorador',
+    'bussola anca': 'Bússola Ancã', 'bussola ancao': 'Bússola Ancã',
+    'doce da faixa do time': 'Doce da Faixa do Time',
+    'doce da faixa do tempo': 'Doce da Faixa do Time',
+    'doce da faixa do time depende do nivel medio do time': 'Doce da Faixa do Time',
+    'doce da faixa do tempo depende do nivel medio do time': 'Doce da Faixa do Time',
+    'fire stone': 'Fire Stone', 'water stone': 'Water Stone', 'thunder stone': 'Thunder Stone',
+    'leaf stone': 'Leaf Stone', 'moon stone': 'Moon Stone', 'dusk stone': 'Dusk Stone',
+    'fragmento de tm': 'Fragmento de TM', 'tm fragment': 'Fragmento de TM',
+    'reliquia dourada': 'Relíquia Dourada', 'vitamin box': 'Vitamin Box',
+    'caixa do explorador': 'Caixa do Explorador', 'iv gem': 'IV Gem',
+    'ficha do mestre scout': 'Ficha do Mestre Scout', 'gold candy': 'Gold Candy'
+};
+function normalizarNomeItem(nome) {
+    let s = String(nome || '').replace(/^\s*\d+\s*x?\s*/i, '').trim();
+    const key = normalizeKey(s);
+    return ITEM_CANON[key] || s;
+}
+function normalizarRaridade(r) {
+    const key = normalizeKey(r);
+    if (key.includes('ultra')) return 'Ultra Rara';
+    if (key.includes('super')) return 'Super Rara';
+    if (key.includes('rara') || key.includes('raro') || key.includes('rare')) return 'Rara';
+    if (key.includes('incomum') || key.includes('uncommon')) return 'Incomum';
+    return 'Normal';
+}
+
+// ==========================================
+// TIMER
+// ==========================================
+function startTimer(teamIdx) {
+    if (!teams[teamIdx]) return;
+    teams[teamIdx].timerEnd = Date.now() + TIMER_DURATION;
+    saveData();
+    updateAllTimers();
+}
+function resetTimer(teamIdx) {
+    if (!teams[teamIdx]) return;
+    teams[teamIdx].timerEnd = null;
+    saveData();
+    renderAll();
+}
+function updateAllTimers() {
+    teams.forEach(team => {
+        const el = document.getElementById(`timer-team-${team.id}`);
+        const btnBox = document.getElementById(`timer-btn-${team.id}`);
+        if (!el) return;
+        const end = team.timerEnd || 0;
+        const remaining = end - Date.now();
+        if (!end) {
+            el.innerText = '--:--:--';
+            el.classList.remove('finished');
+            if (btnBox) btnBox.innerHTML = `<button class="btn-scout green small" onclick="startTimer(${team.id - 1})">▶ Iniciar</button>`;
+        } else if (remaining > 0) {
+            el.innerText = formatTimer(remaining);
+            el.classList.remove('finished');
+            if (btnBox) btnBox.innerHTML = `<button class="btn-scout alt small" onclick="resetTimer(${team.id - 1})">✕</button>`;
+        } else {
+            el.innerText = 'PRONTO!';
+            el.classList.add('finished');
+            if (btnBox) btnBox.innerHTML = `<button class="btn-scout green small" onclick="startTimer(${team.id - 1})">↻ Reiniciar</button>`;
+        }
+    });
+}
+
+// ==========================================
+// RENDER TIMES
+// ==========================================
+async function renderAll() {
+    const panel = document.getElementById('teamsPanel');
+    panel.innerHTML = '';
+    let totalDailyCost = 0;
+    for (let idx = 0; idx < teams.length; idx++) {
+        const team = teams[idx];
+        const { score, combos } = calculateScore(team);
+        const loot = getLootRates(score);
+        const trips = team.trips || 0;
+        totalDailyCost += trips * TRIP_COST;
+        const div = document.createElement('div');
+        div.className = 'team-container';
+        const timerBar = `
+            <div class="team-timer-bar">
+                <span class="timer-label">⏱️ TIMER 3H</span>
+                <span id="timer-team-${team.id}" class="timer-display">--:--:--</span>
+                <span id="timer-btn-${team.id}"><button class="btn-scout green small" onclick="startTimer(${idx})">▶ Iniciar</button></span>
+            </div>`;
+        const header = `
+            <div class="team-header">
+                <div>
+                    <span class="team-title">TIME ${team.id}</span>
+                    <div class="flex gap-3 items-center mt-1 flex-wrap">
+                        <span class="text-sm font-bold text-[#168b68]">Score ${score}</span>
+                        <span class="text-sm font-bold text-[#38a7dc]">
+                            Viagens: <input type="number" min="0" value="${trips}" onchange="updateTrips(${idx}, this.value)" class="w-14 text-center border-2 border-[#687b61] rounded bg-white text-[#293a31] font-bold">
+                            <span class="text-[#d8213a]">= ${(trips * TRIP_COST / 1000).toFixed(0)}k</span>
+                        </span>
+                    </div>
+                    <div class="flex gap-1 mt-1 flex-wrap">
+                        ${combos.map(c => `<span class="text-[10px] bg-[#d3dfb9] border border-[#168b68] px-1 rounded text-[#0e5e46]">${escapeHtml(c.name)} +${c.score}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="team-score">⭐ ${team.totalTokens} Tokens</span>
+                    <button class="btn-scout green ml-2" onclick="abrirModalIA(${idx})">📸 Registrar com IA</button>
+                </div>
+            </div>`;
+        let pokeHtml = '<div class="pokemon-row">';
+        for (let pIdx = 0; pIdx < team.pokemons.length; pIdx++) {
+            const p = team.pokemons[pIdx];
+            let spriteUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/0.png`;
+            if (p.name && p.name !== "Pokémon") {
+                const pokeData = await fetchPokemonData(p.name);
+                if (pokeData) {
+                    spriteUrl = pokeData.sprite;
+                    if (pokeData.isLegendary && p.rarity !== "Lendário") p.rarity = "Lendário";
+                }
+            }
+            pokeHtml += `
+                <div class="pokemon-card">
+                    ${p.isShiny ? '<div class="absolute top-0 left-0 text-[10px]">✨</div>' : ''}
+                    <img src="${spriteUrl}" alt="${escapeHtml(p.name)}" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/0.png'">
+                    <input type="text" value="${escapeHtml(p.name)}" onchange="updatePokemon(${idx}, ${pIdx}, 'name', this.value)" placeholder="Nome">
+                    <input type="text" class="lvl-input" value="${escapeHtml(p.level)}" onchange="updatePokemon(${idx}, ${pIdx}, 'level', this.value)" placeholder="Lv">
+                    <select class="text-[10px] w-full mt-1 border border-gray-300 rounded" onchange="updatePokemon(${idx}, ${pIdx}, 'rarity', this.value)">
+                        <option value="Comum" ${p.rarity === 'Comum' ? 'selected' : ''}>Comum</option>
+                        <option value="Robusto" ${p.rarity === 'Robusto' ? 'selected' : ''}>Robusto</option>
+                        <option value="Formidável" ${p.rarity === 'Formidável' ? 'selected' : ''}>Formidável</option>
+                        <option value="Pseudo-lendário" ${p.rarity === 'Pseudo-lendário' ? 'selected' : ''}>Pseudo</option>
+                        <option value="Lendário" ${p.rarity === 'Lendário' ? 'selected' : ''}>Lendário</option>
+                    </select>
+                    <label class="text-[10px] flex items-center justify-center gap-1 mt-1">
+                        <input type="checkbox" ${p.isShiny ? 'checked' : ''} onchange="updatePokemon(${idx}, ${pIdx}, 'isShiny', this.checked)"> Shiny
+                    </label>
+                </div>`;
+        }
+        pokeHtml += '</div>';
+        const lootHtml = `
+            <div class="loot-preview">
+                <div class="loot-title">PREVISÃO DE LOOT</div>
+                <div class="loot-bar">
+                    <div style="width: ${loot.normal}%; background: #a0aec0;" title="Normal"></div>
+                    <div style="width: ${loot.incomum}%; background: #48bb78;" title="Incomum"></div>
+                    <div style="width: ${loot.rara}%; background: #4299e1;" title="Rara"></div>
+                    <div style="width: ${loot.super}%; background: #9f7aea;" title="Super Rara"></div>
+                    <div style="width: ${loot.ultra}%; background: #ed8936;" title="Ultra Rara"></div>
+                </div>
+                <div class="loot-labels">
+                    <span><span class="loot-dot" style="background:#a0aec0"></span> Normal ${loot.normal}%</span>
+                    <span><span class="loot-dot" style="background:#48bb78"></span> Incomum ${loot.incomum}%</span>
+                    <span><span class="loot-dot" style="background:#4299e1"></span> Rara ${loot.rara}%</span>
+                    <span><span class="loot-dot" style="background:#9f7aea"></span> Super Rara ${loot.super}%</span>
+                    <span><span class="loot-dot" style="background:#ed8936"></span> Ultra Rara ${loot.ultra}%</span>
+                </div>
+            </div>`;
+        let dropsHtml = '<div class="drop-log">';
+        const dropKeys = Object.keys(team.drops);
+        if (dropKeys.length === 0) dropsHtml += '<span class="text-[#5b6958] text-sm italic">Nenhum drop registrado hoje.</span>';
+        else dropKeys.forEach(itemName => {
+            const item = team.drops[itemName];
+            let rarityClass = '';
+            const r = String(item.rarity || '').toLowerCase();
+            if (r.includes('ultra')) rarityClass = 'rarity-ultra';
+            else if (r.includes('super')) rarityClass = 'rarity-super';
+            else if (r.includes('rara') || r.includes('raro')) rarityClass = 'rarity-raro';
+            else if (r.includes('incomum')) rarityClass = 'rarity-incomum';
+            else rarityClass = 'rarity-normal';
+            dropsHtml += `<span class="drop-item">${item.qty}x ${escapeHtml(itemName)}<span class="rarity ${rarityClass}">${escapeHtml(item.rarity)}</span></span>`;
+        });
+        dropsHtml += '</div>';
+        div.innerHTML = timerBar + header + pokeHtml + lootHtml + dropsHtml;
+        panel.appendChild(div);
+    }
+    document.getElementById('dailyCostValue').innerText = (totalDailyCost / 1000).toFixed(0) + ' k';
+    updateAllTimers();
+}
+async function updatePokemon(teamIdx, pokeIdx, field, value) {
+    teams[teamIdx].pokemons[pokeIdx][field] = value;
+    if (field === 'name') {
+        const data = await fetchPokemonData(value);
+        if (data && data.isLegendary) teams[teamIdx].pokemons[pokeIdx].rarity = "Lendário";
+    }
+    saveData();
+    await renderAll();
+}
+function updateTrips(teamIdx, value) {
+    const val = parseInt(value, 10);
+    teams[teamIdx].trips = isNaN(val) || val < 0 ? 0 : val;
+    saveData();
+    renderAll();
+}
+
+// ==========================================
+// SEMANAL
+// ==========================================
+function renderSemanal() {
+    document.getElementById('weeklyCost').innerText = (weekly.cost / 1000).toFixed(0) + ' k';
+    document.getElementById('weeklyTokens').innerText = weekly.tokens;
+    document.getElementById('weeklyDays').innerText = weekly.days;
+    const dropsContainer = document.getElementById('weeklyDrops');
+    dropsContainer.innerHTML = '';
+    const dropKeys = Object.keys(weekly.drops);
+    if (dropKeys.length === 0) {
+        dropsContainer.innerHTML = '<span class="text-[#5b6958] text-sm italic">Nenhum item acumulado nesta semana.</span>';
+    } else {
+        dropKeys.sort().forEach(itemName => {
+            const item = weekly.drops[itemName];
+            let rarityClass = '';
+            const r = String(item.rarity || '').toLowerCase();
+            if (r.includes('ultra')) rarityClass = 'rarity-ultra';
+            else if (r.includes('super')) rarityClass = 'rarity-super';
+            else if (r.includes('rara') || r.includes('raro')) rarityClass = 'rarity-raro';
+            else if (r.includes('incomum')) rarityClass = 'rarity-incomum';
+            else rarityClass = 'rarity-normal';
+            dropsContainer.innerHTML += `<span class="drop-item" style="padding: 4px 10px; font-size: 16px; margin: 4px;">${item.qty}x ${escapeHtml(itemName)}<span class="rarity ${rarityClass}">${escapeHtml(item.rarity)}</span></span>`;
+        });
+    }
+}
+
+// ==========================================
+// IA
+// ==========================================
+let currentTeamIdx = 0;
+function abrirModalIA(teamIdx) {
+    currentTeamIdx = teamIdx;
+    document.getElementById('modalRegistroIA').classList.remove('hidden');
+    document.getElementById('modalRegistroIA').classList.add('flex');
+    document.getElementById('aiResult').innerHTML = '';
+    document.getElementById('aiLoading').classList.add('hidden');
+}
+function fecharModal(id) {
+    const m = document.getElementById(id);
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+}
+function abrirModalTutorial() {
+    document.getElementById('modalTutorial').classList.remove('hidden');
+    document.getElementById('modalTutorial').classList.add('flex');
+}
+async function processarImagemIA(input) {
+    if (!input.files || !input.files[0]) return;
+    if (!geminiApiKey) {
+        alert("⚠️ Configure a API Key primeiro!");
+        abrirModalConfig();
+        return;
+    }
+    const file = input.files[0];
+    const reader = new FileReader();
+    document.getElementById('aiLoading').classList.remove('hidden');
+    document.getElementById('aiResult').innerHTML = '';
+    reader.onload = async function(e) {
+        const base64Image = e.target.result.split(',')[1];
+        const mimeType = file.type;
+        const team = teams[currentTeamIdx];
+        const pokeNames = team.pokemons.map(p => p.name).join(', ');
+        const prompt = `
+Você é um assistente do jogo IdleDEX. Analise o print da tela de recompensas de Scout.
+O time selecionado é o TIME ${team.id} e os pokémons dele são: ${pokeNames}.
+TAREFA:
+1. Extraia TODOS os itens que apareceram como recompensa, com quantidade exata.
+2. Use SEMPRE o NOME REAL e COMPLETO do item da lista oficial.
+3. NÃO invente nomes, NÃO abrevia, NÃO traduza.
+4. A raridade deve ser a da seção onde o item aparece.
+
+LISTA OFICIAL:
+
+Normal: Scout Token, Poke Ball, Potion, Super Potion, Revive, Insígnia de Scout
+Incomum: Scout Token, Great Ball, Super Potion, Revive, Ether, Rare Candy, Insígnia de Scout, Mapa do Explorador
+Rara: Scout Token, Ultra Ball, Hyper Potion, Doce da Faixa do Time, Fire Stone, Water Stone, Thunder Stone, Leaf Stone, Fragmento de TM, Mapa do Explorador, Bússola Ancã
+Super Rara: Scout Token, Moon Stone, Dusk Stone, Bússola Ancã, Relíquia Dourada, Doce da Faixa do Time, Fragmento de TM, Vitamin Box, Gold Ball, Caixa do Explorador
+Ultra Rara: Scout Token, Master Ball, Relíquia Dourada, IV Gem, Ficha do Mestre Scout, Doce da Faixa do Time, Caixa do Explorador, Gold Ball, Vitamin Box, Gold Candy
+
+Retorne APENAS JSON:
+{"tokens": 5, "itens": [{"nome": "Master Ball", "qty": 1, "raridade": "Ultra Rara"}]}`;
+        try {
+            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${geminiApiKey}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Image } }] }],
+                    generationConfig: { temperature: 0.1, maxOutputTokens: 1024 }
+                })
+            });
+            const data = await response.json();
+            if (data.error) throw new Error(data.error.message);
+            let textResponse = data.candidates[0].content.parts[0].text;
+            textResponse = textResponse.replace(/```json/g, '').replace(/```/g, '').trim();
+            const result = JSON.parse(textResponse);
+            if (result.itens && Array.isArray(result.itens)) {
+                result.itens.forEach(item => {
+                    const nomeReal = normalizarNomeItem(item.nome || item.name || '');
+                    if (!nomeReal) return;
+                    const qty = parseQty(item.qty ?? item.quantidade ?? 1);
+                    const rarity = normalizarRaridade(item.raridade || item.rarity || 'Normal');
+                    if (team.drops[nomeReal]) team.drops[nomeReal].qty += qty;
+                    else team.drops[nomeReal] = { qty, rarity };
+                });
+            }
+            if (result.tokens !== undefined) team.totalTokens += Number(result.tokens) || 0;
+            team.lastUpdate = new Date().toISOString();
+            saveData();
+            await renderAll();
+            document.getElementById('aiResult').innerHTML = `<div class="bg-[#d3dfb9] border-2 border-[#168b68] p-2 text-[#168b68] font-bold text-center">✅ Drops acumulados com sucesso!</div>`;
+        } catch (error) {
+            console.error("Erro IA:", error);
+            document.getElementById('aiResult').innerHTML = `<div class="bg-[#ffb454] border-2 border-[#d8213a] p-2 text-[#671324] font-bold text-center">⚠️ Erro: ${escapeHtml(error.message)}</div>`;
+        } finally {
+            document.getElementById('aiLoading').classList.add('hidden');
+            input.value = '';
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+// ==========================================
+// FECHAR DIA / SEMANAL
+// ==========================================
+function fecharDia() {
+    let dailyCost = 0, hasData = false;
+    teams.forEach(t => {
+        const trips = t.trips || 0;
+        dailyCost += trips * TRIP_COST;
+        if (Object.keys(t.drops).length > 0 || t.totalTokens > 0 || trips > 0) hasData = true;
+    });
+    if (!hasData) { alert("Não há dados para fechar."); return; }
+    if (!confirm(`Fechar o dia da conta "${currentAccount}"?\nCusto: ${(dailyCost / 1000).toFixed(0)}k\nTudo vai para a aba Semanal.`)) return;
+    weekly.cost += dailyCost;
+    weekly.days += 1;
+    teams.forEach(t => {
+        weekly.tokens += t.totalTokens || 0;
+        Object.keys(t.drops).forEach(itemName => {
+            const item = t.drops[itemName];
+            if (weekly.drops[itemName]) weekly.drops[itemName].qty += item.qty;
+            else weekly.drops[itemName] = { qty: item.qty, rarity: item.rarity };
+        });
+        t.drops = {}; t.totalTokens = 0; t.trips = 0; t.timerEnd = null; t.lastUpdate = null;
+    });
+    saveData();
+    renderAll();
+    renderSemanal();
+    alert("Dia fechado! Dados enviados para a Semana.");
+}
+function limparSemana() {
+    if (!confirm(`Apagar TODOS os dados semanais da conta "${currentAccount}"?`)) return;
+    weekly = { drops: {}, tokens: 0, cost: 0, days: 0 };
+    saveData();
+    renderSemanal();
+    alert("Dados semanais limpos!");
+}
+
+// ==========================================
+// CONFIG
+// ==========================================
+function abrirModalConfig() {
+    document.getElementById('modalConfig').classList.remove('hidden');
+    document.getElementById('modalConfig').classList.add('flex');
+}
+function salvarConfig() {
+    geminiApiKey = document.getElementById('cfgGeminiKey').value.trim();
+    geminiModel = document.getElementById('cfgGeminiModel').value;
+    saveData();
+    fecharModal('modalConfig');
+    alert("Configurações salvas!");
+}
+function atualizarRelogio() {
+    const now = new Date();
+    document.getElementById('clockTop').innerText = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+setInterval(atualizarRelogio, 1000);
+setInterval(updateAllTimers, 1000);
+document.addEventListener('DOMContentLoaded', () => {
+    loadData();
+    atualizarRelogio();
+    updateAllTimers();
+});
+</script>
+
+</body>
+</html>
